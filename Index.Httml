@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Ruska ❤️</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@300;500&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    background:radial-gradient(circle at top,#1b1b1b,#000);
+    height:100vh;
+    overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    color:#fff;
+    font-family:'Montserrat',sans-serif;
+    text-align:center;
+}
+
+.container{
+    max-width:750px;
+    padding:35px;
+    animation:fadeIn 2.5s ease;
+    z-index:2;
+}
+
+h1{
+    font-family:'Great Vibes',cursive;
+    font-size:68px;
+    color:gold;
+    margin-bottom:20px;
+    text-shadow:0 0 20px rgba(255,215,0,.4);
+}
+
+p{
+    font-size:18px;
+    line-height:1.9;
+    color:#f2f2f2;
+}
+
+.highlight{
+    color:gold;
+    font-weight:bold;
+}
+
+.btn{
+    display:inline-block;
+    margin-top:30px;
+    padding:14px 28px;
+    background:gold;
+    color:#000;
+    text-decoration:none;
+    border-radius:40px;
+    font-weight:bold;
+    transition:.3s;
+}
+
+.btn:hover{
+    transform:scale(1.08);
+    background:#ffe37a;
+}
+
+.heart{
+    position:absolute;
+    width:12px;
+    height:12px;
+    background:#ff2d55;
+    transform:rotate(45deg);
+    animation:float 6s linear infinite;
+}
+
+.heart::before,
+.heart::after{
+    content:"";
+    position:absolute;
+    width:12px;
+    height:12px;
+    background:#ff2d55;
+    border-radius:50%;
+}
+
+.heart::before{
+    top:-6px;
+    left:0;
+}
+
+.heart::after{
+    left:-6px;
+    top:0;
+}
+
+@keyframes float{
+    from{
+        transform:translateY(100vh) rotate(45deg);
+        opacity:1;
+    }
+    to{
+        transform:translateY(-15vh) rotate(45deg);
+        opacity:0;
+    }
+}
+
+@keyframes fadeIn{
+    from{
+        opacity:0;
+        transform:scale(.9);
+    }
+    to{
+        opacity:1;
+        transform:scale(1);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>For Ruska ❤️</h1>
+
+    <p>
+        My Dearest <span class="highlight">Ruska</span>,<br><br>
+
+        If I could make one impossible wish,
+        I would become a tear in your eyes—
+        so I could be born from your happiness
+        and disappear with your smile.<br><br>
+
+        I promise to stand beside you
+        through every joy, every storm,
+        every dream, and every challenge.
+        No matter where life takes us,
+        my heart will always find its way back to you.<br><br>
+
+        You are my peace,
+        my happiness,
+        my favorite person,
+        and the most beautiful chapter of my life.
+        I will choose you,
+        today,
+        tomorrow,
+        and forever. ❤️
+    </p>
+
+    <a class="btn" href="https://instagram.com/Blurb.3rry" target="_blank">
+        Visit My Instagram 💫
+    </a>
+</div>
+
+<!-- Background Music -->
+<audio id="bgMusic" autoplay loop>
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+// Floating Hearts
+function createHeart(){
+    const heart=document.createElement("div");
+    heart.className="heart";
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.animationDuration=(3+Math.random()*4)+"s";
+    document.body.appendChild(heart);
+
+    setTimeout(()=>{
+        heart.remove();
+    },7000);
+}
+
+setInterval(createHeart,250);
+
+// Auto-play fix for mobile browsers
+const music=document.getElementById("bgMusic");
+
+document.addEventListener("click",()=>{
+    music.play();
+},{once:true});
+</script>
+
+</body>
+</html>
